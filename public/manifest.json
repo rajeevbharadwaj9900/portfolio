@@ -1,0 +1,19 @@
+{
+  "name": "Rajeev Bharadwaj — Portfolio",
+  "short_name": "Rajeev B.",
+  "description": "Portfolio of Rajeev Bharadwaj — Data Engineer at Accenture",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06070c",
+  "theme_color": "#06070c",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["portfolio", "developer"]
+}

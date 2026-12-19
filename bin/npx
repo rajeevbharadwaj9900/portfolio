@@ -1,0 +1,15 @@
+#!/bin/bash
+NODE="/home/gozen/.local/bin/node"
+CWD="$(pwd)"
+if [ "$1" = "run" ] && [ "$2" = "dev" ]; then
+  shift 2
+  exec "$NODE" "$CWD/node_modules/vite/bin/vite.js" "$@"
+elif [ "$1" = "run" ] && [ "$2" = "build" ]; then
+  shift 2
+  exec "$NODE" "$CWD/node_modules/vite/bin/vite.js" build "$@"
+elif [ "$1" = "run" ] && [ "$2" = "preview" ]; then
+  shift 2
+  exec "$NODE" "$CWD/node_modules/vite/bin/vite.js" preview "$@"
+else
+  exec "$NODE" "$CWD/node_modules/vite/bin/vite.js" "$@"
+fi

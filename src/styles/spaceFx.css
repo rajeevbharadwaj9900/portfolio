@@ -1,0 +1,348 @@
+/* ============================================================
+   DEEP SPACE MOTION SUITE
+   Preserves the exact original obsidian · cyan · violet · emerald palette
+   and amplifies it with 60fps orbital, warp, and zero-gravity motion.
+   ============================================================ */
+
+/* ---------- Deep Space Ambient Layers ---------- */
+
+.fx-orb {
+  opacity: 0.56;
+  animation: nebulaDrift 20s ease-in-out infinite alternate;
+}
+.space-nebula-a {
+  width: 54vw; height: 54vw; top: -18vw; left: -12vw;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.36), rgba(14, 165, 233, 0.12) 48%, transparent 72%);
+}
+.space-nebula-b {
+  width: 50vw; height: 50vw; top: -10vw; right: -16vw;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.4), rgba(236, 72, 153, 0.1) 52%, transparent 74%);
+  animation-delay: -7s;
+}
+.space-nebula-c {
+  width: 58vw; height: 58vw; bottom: -26vw; left: 22vw;
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.18), rgba(139, 92, 246, 0.14) 48%, transparent 74%);
+  animation-delay: -13s;
+}
+@keyframes nebulaDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(3vw, 2vh, 0) scale(1.08); }
+  100% { transform: translate3d(-2vw, -3vh, 0) scale(0.96); }
+}
+
+.fx-deep-grid {
+  position: absolute;
+  inset: -4px;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.032) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.032) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(75% 65% at 50% 35%, #000 18%, transparent 82%);
+  -webkit-mask-image: radial-gradient(75% 65% at 50% 35%, #000 18%, transparent 82%);
+  animation: gridDrift 28s linear infinite;
+}
+@keyframes gridDrift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(72px, 72px, 0); }
+}
+
+.fx-space-rings {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px dashed rgba(148, 163, 184, 0.08);
+  transform: translate(-50%, -50%);
+}
+.bg-orbit-1 {
+  width: 92vw;
+  height: 92vw;
+  animation: orbitSpin 120s linear infinite;
+}
+.bg-orbit-2 {
+  width: 128vw;
+  height: 128vw;
+  border-color: rgba(34, 211, 238, 0.055);
+  animation: orbitSpin 180s linear infinite reverse;
+}
+@keyframes orbitSpin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ---------- Hyperspace Comet Scroll Progress ---------- */
+
+.comet-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 110;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.03);
+}
+.scroll-progress {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(90deg, #34d399, #22d3ee, #8b5cf6, #ec4899);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.65), 0 0 26px rgba(139, 92, 246, 0.45);
+}
+.comet-head {
+  position: absolute;
+  right: -5px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+  background: #ffffff;
+  box-shadow: 0 0 8px #fff, 0 0 18px #22d3ee, 0 0 36px #8b5cf6;
+  animation: cometPulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes cometPulse {
+  from { transform: translateY(-50%) scale(0.85); }
+  to { transform: translateY(-50%) scale(1.25); }
+}
+
+/* ---------- Hero Orbital Planetary System ---------- */
+
+.space-hero {
+  position: relative;
+}
+
+.hero-orbit-stage {
+  position: relative;
+}
+
+.hero-orbits {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 560px;
+  height: 560px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbit-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.orbit-r1 {
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(34, 211, 238, 0.16);
+  animation: ringRotate 24s linear infinite;
+}
+.orbit-r2 {
+  width: 480px;
+  height: 480px;
+  border: 1px dashed rgba(139, 92, 246, 0.18);
+  animation: ringRotate 36s linear infinite reverse;
+}
+.orbit-r3 {
+  width: 556px;
+  height: 556px;
+  border: 1px solid rgba(52, 211, 153, 0.09);
+  animation: ringRotate 52s linear infinite;
+}
+@keyframes ringRotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.orbit-sat {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+}
+.sat-cyan {
+  background: #22d3ee;
+  box-shadow: 0 0 12px #22d3ee, 0 0 28px rgba(34, 211, 238, 0.7);
+}
+.sat-violet {
+  background: #a78bfa;
+  box-shadow: 0 0 12px #8b5cf6, 0 0 28px rgba(139, 92, 246, 0.7);
+}
+.sat-green {
+  width: 6px;
+  height: 6px;
+  top: -3px;
+  margin-left: -3px;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399, 0 0 22px rgba(52, 211, 153, 0.65);
+}
+
+/* Zero-gravity floating animation on Hero console */
+.zero-g-float {
+  position: relative;
+  z-index: 1;
+  animation: zeroG 7s ease-in-out infinite;
+}
+@keyframes zeroG {
+  0%, 100% { translate: 0 0px; }
+  50% { translate: 0 -11px; }
+}
+
+.space-console {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.console-radar-sweep {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(34, 211, 238, 0.08) 28deg, transparent 58deg);
+  animation: sweepSpin 10s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+@keyframes sweepSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Starlight kinetic shimmer on hero/contact display gradient */
+.space-shimmer {
+  background-size: 260% 100% !important;
+  animation: lineRise 1s var(--ease) both, starlightShift 7s ease-in-out infinite alternate !important;
+}
+@keyframes starlightShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* ---------- Brand Mark Orbital Pulse ---------- */
+
+.brand-mark-space {
+  position: relative;
+  transition: transform 0.35s var(--spring), box-shadow 0.35s ease;
+}
+.brand:hover .brand-mark-space {
+  transform: scale(1.09) rotate(-6deg);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.5), 0 0 42px rgba(139, 92, 246, 0.3);
+}
+
+/* ---------- Stat Cards, Project Cards & Pills Motion ---------- */
+
+.space-stat-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--spring), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+.space-stat-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(34, 211, 238, 0.42);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(34, 211, 238, 0.16);
+}
+
+.pill {
+  transition: transform 0.25s var(--spring), border-color 0.22s ease, background 0.22s ease, box-shadow 0.25s ease;
+}
+.pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+}
+
+.cert-item {
+  transition: transform 0.3s var(--spring), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+.cert-item:hover {
+  transform: translateX(6px);
+  border-color: rgba(139, 92, 246, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 22px rgba(139, 92, 246, 0.16);
+}
+
+.tl-item {
+  transition: transform 0.35s var(--spring), border-color 0.28s ease, box-shadow 0.35s ease;
+}
+.tl-item:hover {
+  transform: translateX(6px);
+  border-color: rgba(34, 211, 238, 0.36);
+  box-shadow: 0 16px 46px rgba(0, 0, 0, 0.5), 0 0 28px rgba(34, 211, 238, 0.14);
+}
+
+/* ---------- Blur-to-sharp Cosmic Scroll Reveals ---------- */
+
+[data-reveal] {
+  filter: blur(4px);
+  transition: opacity 0.72s var(--ease), transform 0.72s var(--ease), filter 0.72s var(--ease);
+}
+[data-reveal].is-revealed {
+  filter: blur(0);
+}
+
+/* ---------- Contact Portal Orbital Rings ---------- */
+
+.space-cta {
+  position: relative;
+  overflow: hidden;
+}
+.cta-star-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 1px solid rgba(34, 211, 238, 0.12);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.cta-ring-a {
+  width: 520px;
+  height: 520px;
+  border-style: dashed;
+  border-color: rgba(139, 92, 246, 0.2);
+  animation: ringRotate 42s linear infinite;
+}
+.cta-ring-b {
+  width: 720px;
+  height: 720px;
+  border-color: rgba(34, 211, 238, 0.11);
+  animation: ringRotate 68s linear infinite reverse;
+}
+
+/* ---------- Reduced Motion Safety ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-orb,
+  .fx-deep-grid,
+  .bg-orbit,
+  .orbit-ring,
+  .zero-g-float,
+  .console-radar-sweep,
+  .comet-head,
+  .space-shimmer,
+  .cta-star-ring {
+    animation: none !important;
+  }
+  [data-reveal] {
+    filter: none !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-orbits { width: 420px; height: 420px; }
+  .orbit-r1 { width: 300px; height: 300px; }
+  .orbit-r2 { width: 360px; height: 360px; }
+  .orbit-r3 { width: 416px; height: 416px; }
+}
+@media (max-width: 640px) {
+  .hero-orbits { display: none; }
+}
